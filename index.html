@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#ffffff" />
+		<meta name="description" content="Simple tools for everyday conversions. Convert numbers, units, code, images and documents in your browser." />
+		<title>Convertly - Simple tools for everyday conversions</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="/css/style.css" />
+		<link rel="stylesheet" href="/css/responsive.css" />
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="brand" href="#top" aria-label="Convertly home">convertly<span>.</span></a>
+			<nav class="header-actions" aria-label="Main navigation">
+				<a class="nav-pill" href="#tools">Tools</a>
+				<a class="nav-link" id="history-link" href="#history">History</a>
+				<a class="nav-link" href="#about">About</a>
+				<span class="nav-divider" aria-hidden="true"></span>
+				<button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme">
+					<i data-lucide="moon"></i>
+				</button>
+			</nav>
+		</header>
+
+		<main id="top">
+			<section class="hero" aria-labelledby="hero-title">
+				<div class="eyebrow"><i data-lucide="zap"></i><span>All-in-One Tools</span></div>
+				<h1 id="hero-title">Convert anything.</h1>
+				<p>Simple tools for everyday conversions.</p>
+				<form class="search-form" id="search-form" role="search">
+					<i data-lucide="search" aria-hidden="true"></i>
+					<input id="tool-search" type="search" placeholder="Search conversion tools..." autocomplete="off" aria-label="Search conversion tools" />
+					<button type="submit">Search</button>
+				</form>
+			</section>
+
+			<section class="content-section" id="tools" aria-labelledby="popular-title">
+				<div class="section-heading">
+					<h2 id="popular-title">Popular Tools</h2>
+					<a href="#categories">View all tools <i data-lucide="arrow-right"></i></a>
+				</div>
+				<div class="tool-grid" id="popular-tools"></div>
+				<p class="empty-state" id="empty-state">No tools match that search. Try another term.</p>
+			</section>
+
+			<section class="content-section" id="categories" aria-labelledby="categories-title">
+				<div class="section-heading"><h2 id="categories-title">Browse Categories</h2></div>
+				<div class="category-grid" id="category-list"></div>
+				<div id="all-tools"></div>
+			</section>
+
+			<section class="content-section" id="history" aria-labelledby="history-title">
+				<div class="section-heading">
+					<div><h2 id="history-title">Conversion History</h2><p class="history-description">Only results you choose to save are stored. Original inputs and files are never sent.</p></div>
+					<div class="history-actions"><button class="secondary-button" id="refresh-history" type="button">Refresh</button><button class="secondary-button" id="clear-history" type="button">Clear history</button></div>
+				</div>
+				<p class="history-status" id="history-status" role="status">History is not loaded.</p>
+				<div class="history-list" id="history-list"></div>
+			</section>
+
+			<section class="content-section" id="about" aria-labelledby="about-title">
+				<div class="section-heading"><h2 id="about-title">About Convertly</h2></div>
+				<p style="max-width: 660px; color: var(--muted); line-height: 1.7; margin: 0;">Convertly brings everyday number, unit, temperature, developer, image and document conversions together in one simple workspace. Most conversions run in your browser. Word and PowerPoint documents are uploaded only after you consent, then removed from the server after conversion.</p>
+			</section>
+		</main>
+
+		<footer class="footer">
+			<a class="brand" href="#top">convertly<span>.</span></a>
+			<div class="footer-center"><span class="footer-rule"></span><span>Simple. Fast. Free.</span><span class="footer-rule"></span></div>
+			<span>© <span id="copyright-year"></span> Convertly</span>
+		</footer>
+
+		<div id="dialog-root"></div>
+		<script type="module" src="/js/app.js"></script>
+	</body>
+</html>

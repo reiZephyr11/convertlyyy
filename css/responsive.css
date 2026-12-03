@@ -1,0 +1,10 @@
+@media (max-width: 380px) {
+  .header-actions { gap: 9px; }
+  .nav-divider { display: none; }
+  .nav-link { font-size: 12px; }
+  .nav-pill { font-size: 12px; }
+  .search-form button { padding: 0 11px; }
+  .search-form input { font-size: 13px; }
+  .conversion-row { grid-template-columns: 1fr; }
+  .footer-rule { width: 52px; }
+}

@@ -149,7 +149,9 @@ app.post('/api/documents/convert', documentRateLimit, documentUpload.single('fil
     const inputPath = path.join(workDirectory, `${randomUUID()}${extension}`);
     const profilePath = path.join(workDirectory, 'profile');
     await writeFile(inputPath, request.file.buffer, { flag: 'wx', mode: 0o600 });
-    const executable = process.env.SOFFICE_PATH || (process.platform === 'win32' ? 'soffice.com' : 'soffice');
+    const executable = process.env.SOFFICE_PATH || (process.platform === 'win32'
+      ? path.join(process.env.ProgramFiles || 'C:\\Program Files', 'LibreOffice', 'program', 'soffice.com')
+      : 'soffice');
     await execFile(executable, [
       '--headless', '--nologo', '--nodefault', '--nolockcheck',
       `-env:UserInstallation=${pathToFileURL(profilePath).href}`,

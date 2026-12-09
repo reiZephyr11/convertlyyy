@@ -1,4 +1,4 @@
-import { createIcons, Search, ArrowRight, Zap, Moon, Sun, Calculator, Thermometer, Ruler, Weight, Braces, Image, Link, Palette, FileText, CodeXml, Replace, X, Copy, RotateCcw, Upload, Download, AlertCircle } from 'lucide';
+import { createIcons, Search, ArrowRight, Zap, Moon, Sun, Calculator, Thermometer, Ruler, Weight, Braces, Image, Link, Palette, FileText, CodeXml, Replace, X, Copy, RotateCcw, Upload, Download, AlertCircle, Binary, ScanLine, Hash, Boxes, CircleDot } from 'lucide';
 import { convertNumber } from './converters/number.js';
 import { convertUnit } from './converters/unit.js';
 import { convertTemperature } from './converters/temperature.js';
@@ -7,7 +7,7 @@ import { bindSearch } from './search.js';
 import { bindTheme } from './theme.js';
 import { bindHistory, saveConversion } from './history.js';
 
-const iconLibrary = { Search, ArrowRight, Zap, Moon, Sun, Calculator, Thermometer, Ruler, Weight, Braces, Image, Link, Palette, FileText, CodeXml, Replace, X, Copy, RotateCcw, Upload, Download, AlertCircle };
+const iconLibrary = { Search, ArrowRight, Zap, Moon, Sun, Calculator, Thermometer, Ruler, Weight, Braces, Image, Link, Palette, FileText, CodeXml, Replace, X, Copy, RotateCcw, Upload, Download, AlertCircle, Binary, ScanLine, Hash, Boxes, CircleDot };
 const categories = [
   { id: 'numbers', label: 'Number Converter', icon: 'calculator' },
   { id: 'units', label: 'Unit Converter', icon: 'ruler' },
@@ -17,12 +17,12 @@ const categories = [
   { id: 'documents', label: 'Document Converter', icon: 'file-text' },
 ];
 const tools = [
-  { id: 'decimal-binary', name: 'Decimal to Binary', description: 'Convert decimal numbers to binary.', category: 'numbers', mode: 'text', icon: 'calculator', from: 'Decimal', to: 'Binary' },
-  { id: 'binary-decimal', name: 'Binary to Decimal', description: 'Convert binary numbers to decimal.', category: 'numbers', mode: 'text', icon: 'calculator', from: 'Binary', to: 'Decimal' },
-  { id: 'decimal-hex', name: 'Decimal to Hexadecimal', description: 'Convert decimal numbers to hexadecimal.', category: 'numbers', mode: 'text', icon: 'calculator', from: 'Decimal', to: 'Hexadecimal' },
-  { id: 'hex-decimal', name: 'Hexadecimal to Decimal', description: 'Convert hexadecimal numbers to decimal.', category: 'numbers', mode: 'text', icon: 'calculator', from: 'Hexadecimal', to: 'Decimal' },
-  { id: 'decimal-octal', name: 'Decimal to Octal', description: 'Convert decimal numbers to octal.', category: 'numbers', mode: 'text', icon: 'calculator', from: 'Decimal', to: 'Octal' },
-  { id: 'octal-decimal', name: 'Octal to Decimal', description: 'Convert octal numbers to decimal.', category: 'numbers', mode: 'text', icon: 'calculator', from: 'Octal', to: 'Decimal' },
+  { id: 'decimal-binary', name: 'Decimal to Binary', description: 'Convert decimal numbers to binary.', category: 'numbers', mode: 'text', icon: 'binary', from: 'Decimal', to: 'Binary' },
+  { id: 'binary-decimal', name: 'Binary to Decimal', description: 'Convert binary numbers to decimal.', category: 'numbers', mode: 'text', icon: 'scan-line', from: 'Binary', to: 'Decimal' },
+  { id: 'decimal-hex', name: 'Decimal to Hexadecimal', description: 'Convert decimal numbers to hexadecimal.', category: 'numbers', mode: 'text', icon: 'hash', from: 'Decimal', to: 'Hexadecimal' },
+  { id: 'hex-decimal', name: 'Hexadecimal to Decimal', description: 'Convert hexadecimal numbers to decimal.', category: 'numbers', mode: 'text', icon: 'code-xml', from: 'Hexadecimal', to: 'Decimal' },
+  { id: 'decimal-octal', name: 'Decimal to Octal', description: 'Convert decimal numbers to octal.', category: 'numbers', mode: 'text', icon: 'boxes', from: 'Decimal', to: 'Octal' },
+  { id: 'octal-decimal', name: 'Octal to Decimal', description: 'Convert octal numbers to decimal.', category: 'numbers', mode: 'text', icon: 'circle-dot', from: 'Octal', to: 'Decimal' },
   { id: 'km-meter', name: 'Kilometer to Meter', description: 'Convert kilometers to meters.', category: 'units', mode: 'text', icon: 'ruler', from: 'Kilometer (km)', to: 'Meter (m)' },
   { id: 'meter-cm', name: 'Meter to Centimeter', description: 'Convert meters to centimeters.', category: 'units', mode: 'text', icon: 'ruler', from: 'Meter (m)', to: 'Centimeter (cm)' },
   { id: 'kg-gram', name: 'Kilogram to Gram', description: 'Convert kilograms to grams.', category: 'units', mode: 'text', icon: 'weight', from: 'Kilogram (kg)', to: 'Gram (g)' },
@@ -53,7 +53,7 @@ const tools = [
   { id: 'pdf-word', name: 'PDF to Word', description: 'PDF to Word requires layout reconstruction and OCR.', category: 'documents', mode: 'unavailable', icon: 'file-text', accept: 'application/pdf,.pdf', output: 'Word document', unavailableError: 'PDF to Word is not enabled: faithful conversion requires layout reconstruction and OCR. No substitute document was created.' },
 ];
 const popularIds = ['decimal-binary', 'c-f', 'km-mile', 'kg-gram', 'json-format', 'image-jpg-png', 'url-encode', 'base64-encode'];
-const iconNames = new Set(['calculator', 'thermometer', 'ruler', 'weight', 'braces', 'image', 'link', 'palette', 'file-text', 'code-xml', 'replace']);
+const iconNames = new Set(['calculator', 'thermometer', 'ruler', 'weight', 'braces', 'image', 'link', 'palette', 'file-text', 'code-xml', 'replace', 'binary', 'scan-line', 'hash', 'boxes', 'circle-dot']);
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
 function cardMarkup(tool) {
